@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 2578204064760409714}
   - component: {fileID: 423021516298289676}
   - component: {fileID: 8386064710207150380}
-  - component: {fileID: 7227063949238046088}
+  - component: {fileID: 5678505392491868041}
+  - component: {fileID: 8273140980122480722}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -177,7 +178,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.005312443, y: -0.11688155}
   m_Radius: 0.48465872
---- !u!114 &7227063949238046088
+--- !u!114 &5678505392491868041
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -186,9 +187,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 2851033786113317135}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 539be22bff596d74f8f034dde565ea4d, type: 3}
+  m_Script: {fileID: 11500000, guid: 4b7417ccf3a33cc428c6bc5e7e0dbfb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerSpeed: 3
+  angleZ: -90
+  spotLight: {fileID: 5270488705582795065}
+--- !u!114 &8273140980122480722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2851033786113317135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a27076648dc1646b9d0cb5d9afcad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  billPrefab: {fileID: 4977608721448547946, guid: f70145df9a8860a4c9c10a8d0cefd802, type: 3}
+  shootSpeed: 4
+  shootDelay: 0.25
 --- !u!1 &5270488705582795065
 GameObject:
   m_ObjectHideFlags: 0
@@ -199,6 +218,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1723602656122095734}
   - component: {fileID: 4149604816358976722}
+  - component: {fileID: 2159500537038493272}
   m_Layer: 0
   m_Name: SpotLight
   m_TagString: Untagged
@@ -214,13 +234,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5270488705582795065}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: -0.44, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 476645361496509928}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!114 &4149604816358976722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,3 +293,17 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &2159500537038493272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5270488705582795065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f99c35a2788fe0542b6ed4e283dcd0d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCnt: {fileID: 5678505392491868041}
+  rotationSpeed: 20
