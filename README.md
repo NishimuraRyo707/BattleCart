@@ -85,5 +85,54 @@ void Update()
 }
 ```
 
+* StageGenerator.cs  
+プレハブに登録したステージオブジェクトが変数に設定した値で自動生成される  
+Playerの位置に応じて新しいステージが生成されると古い物から削除されてヒエラルキーを圧迫しないよう工夫した  
+```C#
+// 指定のインデックス位置にStageオブジェクトをランダムに生成
+GameObject GenerateStage(int chipIndex)
+{
+    int nextStageChip = Random.Range(0, stageChips.Length);
+    GameObject stageObject = Instantiate(
+        stageChips[nextStageChip],
+        new Vector3(0, 0, chipIndex * StageChipSize),
+        Quaternion.identity
+    );
+    return stageObject;
+}
+```
+```C#
+    // 一番古いステージを削除
+    void DestroyOldestStage()
+    {
+        GameObject oldStage = generatedStageList[0];
+        generatedStageList.RemoveAt(0);
+        Destroy(oldStage);
+    }
+```
+* Shooter.cs  
+カメラの向きにあわせて弾プレハブがシュートされる  
+残弾を決めて、コルーチンで球数が自動回復するようにした  
+```C#
+//shotPowerを消費
+void ConsumePower()
+{
+    shotPower--; //消費
+    StartCoroutine(RecoverPower()); //回復コルーチン
+}
+//回復コルーチン
+IEnumerator RecoverPower()
+{
+    //RecoverySeconds秒待つ
+    yield return new WaitForSeconds(recoverySeconds);
+    shotPower++; //１つ回復
+}
+```
+
+## 今後の展望  
+* 自動走行してPlayerを追いかける敵をNavMeshAgentなどの技術でつくれるようにする
+* オプションメニューを用意して、難易度を変えたりカメラの微調整ができるような仕組みをつくれるように学習中
+
+
 
 
